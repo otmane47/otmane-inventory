@@ -2,6 +2,7 @@ package com.otmane.inventory.controller;
 
 import com.otmane.inventory.model.Article;
 import com.otmane.inventory.service.ArticleService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -27,12 +28,12 @@ public class ArticleController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Article create(@RequestBody Article article) {
+    public Article create(@Valid @RequestBody Article article) {
         return articleService.create(article);
     }
 
     @PutMapping("/{id}")
-    public Article update(@PathVariable Long id, @RequestBody Article article) {
+    public Article update(@PathVariable Long id, @Valid @RequestBody Article article) {
         return articleService.update(id, article);
     }
 
