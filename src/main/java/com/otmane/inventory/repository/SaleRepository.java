@@ -1,6 +1,7 @@
 package com.otmane.inventory.repository;
 
 import com.otmane.inventory.model.Sale;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -10,6 +11,7 @@ import java.util.List;
 
 public interface SaleRepository extends JpaRepository<Sale, Long> {
 
+    @EntityGraph(attributePaths = {"items", "items.article", "items.article.category"})
     List<Sale> findAllByOrderBySaleDateDesc();
 
     @Query("""

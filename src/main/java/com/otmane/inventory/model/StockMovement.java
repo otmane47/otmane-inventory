@@ -1,10 +1,16 @@
 package com.otmane.inventory.model;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "stock_movement",
+        indexes = @Index(name = "idx_movement_article_date",
+                columnList = "article_id, movement_date"))
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -25,7 +31,7 @@ public class StockMovement {
     @Column(nullable = false)
     private int quantity;
 
-    @Column(nullable = false)
+    @Column(name = "movement_date", nullable = false)
     private LocalDateTime movementDate;
 
     private String note;
